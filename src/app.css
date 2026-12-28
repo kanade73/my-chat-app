@@ -1,0 +1,216 @@
+/* 配置だけをここで決める。色・余白・角丸は Astryx のトークンを使う。 */
+.area {
+  min-width: 0;
+  overflow: hidden;
+}
+.main-column {
+  container-type: inline-size;
+  flex: 1;
+  min-width: 320px;
+  height: 100%;
+}
+.right-column {
+  flex-shrink: 1;
+  height: 100%;
+  min-width: 300px;
+}
+.right-top {
+  flex: 1;
+  min-height: 160px;
+}
+.right-bottom {
+  min-height: 0;
+  max-height: 80%;
+}
+.right-bottom:only-child {
+  max-height: none;
+}
+.pane {
+  min-width: 0;
+  overflow: hidden;
+}
+.pane-title {
+  min-width: 0;
+}
+.pane-body {
+  flex: 1;
+  min-height: 0;
+}
+.tree {
+  width: 208px;
+  flex-shrink: 0;
+  min-height: 0;
+  border-inline-end: 1px solid var(--color-border);
+}
+.tree-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.source {
+  flex: 1;
+  min-width: 0;
+}
+.source-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.folder-list {
+  height: 320px;
+  overflow: auto;
+}
+.welcome {
+  margin-block: auto;
+}
+.user-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.quote {
+  border-inline-start: 2px solid var(--color-border-emphasized, var(--color-border));
+  padding-inline-start: var(--spacing-2);
+}
+.note {
+  opacity: 0.85;
+}
+.reasoning {
+  white-space: pre-wrap;
+  max-height: 280px;
+  overflow: auto;
+  border-inline-start: 2px solid var(--color-border);
+  padding-inline-start: var(--spacing-3);
+}
+.math-block {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+.math-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.math-action {
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.math-block:hover .math-action,
+.math-action:focus-within {
+  opacity: 1;
+}
+.selection-menu {
+  position: fixed;
+  z-index: 50;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1);
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  box-shadow: var(--shadow-med);
+}
+.toast {
+  position: fixed;
+  inset-block-end: var(--spacing-4);
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(520px, 90vw);
+  z-index: 60;
+}
+.cite code {
+  color: var(--color-text-accent);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+/* 右側の切り替えボタンの幅を残して、長い題名は省略する */
+.chat-title {
+  max-width: calc(100cqi - 320px);
+}
+.quote {
+  max-height: 140px;
+  overflow: auto;
+  color: var(--color-text-secondary);
+}
+.side-empty {
+  margin-block: auto;
+}
+.gauge-button {
+  display: grid;
+  place-items: center;
+}
+.gauge-track,
+.gauge-fill {
+  fill: none;
+  stroke-width: 3;
+}
+.gauge-track {
+  stroke: var(--color-border-emphasized, var(--color-border));
+}
+.gauge-fill {
+  stroke: var(--color-text-accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 400ms ease;
+}
+.gauge-fill[data-level='high'] {
+  stroke: var(--color-error);
+}
+.context-files {
+  max-height: 200px;
+  overflow: auto;
+}
+.context-row {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trace {
+  padding-block-start: var(--spacing-1);
+}
+.context-detail {
+  max-height: min(70vh, 620px);
+  overflow: auto;
+}
+.side-surface {
+  height: 100%;
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+}
+.app-icon {
+  width: 28px;
+  height: 28px;
+}
+.skin-icon {
+  width: 20px;
+  height: 20px;
+}
+/* Settings の文字サイズ・行間・コードのフォント。値は reading.ts が :root に入れる。
+   ボタンやメニューの文字はそのままにして、会話とコードだけに効かせる */
+.reading {
+  --text-body-size: var(--reading-size);
+  --text-body-leading: var(--reading-leading);
+  --text-supporting-size: calc(var(--reading-size) * 0.857);
+  --text-heading-3-size: calc(var(--reading-size) * 1.214);
+  --text-heading-4-size: calc(var(--reading-size) * 1.07);
+  --text-heading-5-size: var(--reading-size);
+  --text-heading-6-size: var(--reading-size);
+  --text-code-size: var(--reading-size);
+  --font-family-code: var(--reading-code-font);
+}
+.reading .astryx-code-block,
+.source-scroll {
+  --text-code-size: var(--reading-code-size);
+  --text-supporting-size: var(--reading-code-size);
+  --font-family-code: var(--reading-code-font);
+}
+.reading .astryx-chat-composer-input [contenteditable] {
+  line-height: max(22px, 1.5em);
+}
+.reading-preview {
+  max-height: 260px;
+  overflow: auto;
+  padding: var(--spacing-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+}

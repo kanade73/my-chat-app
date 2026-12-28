@@ -1,0 +1,7 @@
+node_modules
+dist
+.astryx
+__pycache__
+*.log
+desktop/build
+.DS_Store
