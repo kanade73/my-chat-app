@@ -71,7 +71,12 @@ function InlineCode({children}: {children: string}) {
   });
 }
 
-const components = {math: MathView, inlineCode: InlineCode};
+/** 外部の画像は読み込まない。読んだコードを URL に載せて送り出す手口に使えるため、代わりに URL を文字で見せる。 */
+function BlockedImage({src, alt}: {src: string; alt: string}) {
+  return <Code>{`[image not loaded: ${[alt, src].filter(Boolean).join(' ')}]`}</Code>;
+}
+
+const components = {math: MathView, inlineCode: InlineCode, image: BlockedImage};
 
 /**
  * glimmer は $ と $$ を使うが、念のため \( \) と \[ \] も読めるようにする。

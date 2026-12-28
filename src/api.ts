@@ -19,7 +19,7 @@ export const api = {
   start: () => request<{ok: boolean}>('/api/start', {}),
   browse: (path: string) => request<{path: string; parent: string; dirs: string[]}>(`/api/browse?path=${q(path)}`),
   tree: (root: string) => request<{root: string; files: string[]; truncated: boolean}>(`/api/tree?root=${q(root)}`),
-  file: (path: string) => request<FileData>(`/api/file?path=${q(path)}`),
+  file: (root: string, path: string) => request<FileData>(`/api/file?root=${q(root)}&path=${q(path)}`),
   attach: (root: string, spec: string) => request<NonNullable<Ref['file']>>('/api/attach', {root, spec}),
   context: (body: unknown) => request<Usage>('/api/context', body),
   map: (root: string) => request<{map: string}>('/api/map', {root}),

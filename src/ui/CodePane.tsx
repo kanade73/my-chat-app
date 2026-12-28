@@ -77,7 +77,7 @@ export function CodePane({chat, files, codeLines, onPickFolder}: {
   useEffect(() => {
     if (!path) return setFile(null);
     let alive = true;
-    api.file(path).then(
+    api.file(chat.root, rel(path)).then(
       f => {
         if (!alive) return;
         codeLines.current = f.text.split('\n');
@@ -92,7 +92,7 @@ export function CodePane({chat, files, codeLines, onPickFolder}: {
     return () => {
       alive = false;
     };
-  }, [path, codeLines]);
+  }, [chat.root, path, codeLines]);
 
   const target = jump && file && jump.path === file.path ? jump : null;
   useEffect(() => {

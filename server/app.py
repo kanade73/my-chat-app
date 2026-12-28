@@ -35,6 +35,9 @@ DIST = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", "dist"))
 GLIMMER_BIN = os.environ.get("GLIMMER_BIN") or shutil.which("glimmer") or os.path.expanduser("~/.local/bin/glimmer")
 MAX_FILE_BYTES = 1_500_000
 MAX_TREE_FILES = 4000
+# 回答に外部の画像などが混ざっても通信しない。読んだコードを URL に載せて送り出す手口を防ぐ
+CSP = ("default-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+       "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 ALLOWED_HOSTS = {f"{h}:{p}" for h in ("127.0.0.1", "localhost") for p in (APP_PORT, 5179)}
 
 
@@ -408,6 +411,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", mimetypes.guess_type(full)[0] or "application/octet-stream")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-cache")
+        self.send_header("Content-Security-Policy", CSP)
         self.end_headers()
         self.wfile.write(body)
 
@@ -446,7 +450,13 @@ class Handler(BaseHTTPRequestHandler):
         self._json({"root": root, "files": files[:MAX_TREE_FILES], "truncated": len(files) > MAX_TREE_FILES})
 
     def api_file(self, url) -> None:
-        path = os.path.realpath(os.path.expanduser(parse_qs(url.query)["path"][0]))
+        """画面で開くファイル。モデルの道具と同じ規則で、選んだフォルダの外と隠しファイルは断る。"""
+        query = parse_qs(url.query)
+        repo = Repo(g, query["root"][0])
+        try:
+            path = os.path.realpath(os.path.join(repo.root, repo.rel(query["path"][0])))
+        except ToolError as exc:
+            raise ValueError(f"Cannot open: {exc}") from exc
         if not os.path.isfile(path):
             raise ValueError(f"File not found: {path}")
         if os.path.getsize(path) > MAX_FILE_BYTES or g._is_binary_file(path):
